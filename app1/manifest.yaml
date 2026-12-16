@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: app1
-  # these labels are replicaset labels
+  # these are the Deployment's labels
   labels:
     project: roboshop
     tier: frontend
@@ -10,12 +10,12 @@ metadata:
 spec:
   replicas: 2
   selector:
-    # using these labels replica set selects the pod
+    # the ReplicaSet selects pods using these labels
     matchLabels:
       project: roboshop
       tier: frontend
       component: app1
-  # This is pod definition, pod is subset of replicaset
+  # This is the pod definition
   template:
     metadata:
       labels:
@@ -39,7 +39,7 @@ spec:
   ports:
     - protocol: TCP
       port: 80
-      targetPort: 80   
+      targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -53,9 +53,10 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/group.name: roboshop
 spec:
+  ingressClassName: alb
   rules:
   - host: "app1.daws88s.quest"
-    httP:
+    http:
       paths:
       - pathType: Prefix
         path: "/"
